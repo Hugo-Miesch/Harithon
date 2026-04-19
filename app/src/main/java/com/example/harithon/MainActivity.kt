@@ -1,0 +1,51 @@
+package com.example.harithon
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import com.example.harithon.data.repository.RecipeRepositoryImpl
+import com.example.harithon.domain.usecase.AddRecipeCommentUseCase
+import com.example.harithon.domain.usecase.GetPopularRecipesUseCase
+import com.example.harithon.domain.usecase.GetRecipesUseCase
+import com.example.harithon.domain.usecase.SaveRecipeUseCase
+import com.example.harithon.presentation.ui.navigation.AppNavigation
+import com.example.harithon.presentation.ui.theme.HarithonTheme
+import com.example.harithon.presentation.viewmodel.CookingViewModel
+
+class MainActivity : ComponentActivity() {
+    private lateinit var viewModel: CookingViewModel
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injectDependencies()
+        setContent {
+            HarithonTheme {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(HarithonThemeColor.background)
+                ) {
+                    AppNavigation(viewModel = viewModel)
+                }
+            }
+        }
+    }
+
+    private fun injectDependencies() {
+        val repository = RecipeRepositoryImpl()
+        viewModel = CookingViewModel(
+            getRecipesUseCase = GetRecipesUseCase(repository),
+            getPopularRecipesUseCase = GetPopularRecipesUseCase(repository),
+            saveRecipeUseCase = SaveRecipeUseCase(repository),
+            addRecipeCommentUseCase = AddRecipeCommentUseCase(repository)
+        )
+    }
+}
+
+private object HarithonThemeColor {
+    val background = com.example.harithon.presentation.ui.theme.Paper
+}

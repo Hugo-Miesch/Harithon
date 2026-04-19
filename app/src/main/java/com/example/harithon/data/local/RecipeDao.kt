@@ -40,4 +40,7 @@ interface RecipeDao {
 
     @Query("SELECT * FROM recipes WHERE title LIKE '%' || :query || '%' OR category LIKE '%' || :query || '%' OR author LIKE '%' || :query || '%'")
     fun searchRecipes(query: String): List<RecipeEntity>
+
+    @Query("DELETE FROM recipes WHERE id = :recipeId")
+    fun deleteRecipe(recipeId: Int)
 }

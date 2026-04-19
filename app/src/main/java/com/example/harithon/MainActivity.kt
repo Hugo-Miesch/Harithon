@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import com.example.harithon.data.local.AppDatabase
 import com.example.harithon.data.repository.RecipeRepositoryImpl
 import com.example.harithon.domain.usecase.AddRecipeCommentUseCase
+import com.example.harithon.domain.usecase.DeleteRecipeUseCase
 import com.example.harithon.domain.usecase.GetPopularRecipesUseCase
 import com.example.harithon.domain.usecase.GetRecipesUseCase
 import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
@@ -50,7 +51,8 @@ class MainActivity : ComponentActivity() {
             saveRecipeUseCase = SaveRecipeUseCase(repository),
             addRecipeCommentUseCase = AddRecipeCommentUseCase(repository),
             markRecipeViewedUseCase = MarkRecipeViewedUseCase(repository),
-            searchRecipesUseCase = SearchRecipesUseCase(repository)
+            searchRecipesUseCase = SearchRecipesUseCase(repository),
+            deleteRecipeUseCase = DeleteRecipeUseCase(repository)
         )
     }
 }

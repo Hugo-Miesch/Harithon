@@ -1,14 +1,11 @@
 package com.example.harithon.presentation.ui.screen.search
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,8 +13,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +38,7 @@ import com.example.harithon.domain.model.Recipe
 import com.example.harithon.presentation.ui.components.EmptyState
 import com.example.harithon.presentation.ui.components.RecipeCard
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
     onBackClick: () -> Unit,
@@ -55,7 +54,7 @@ fun SearchScreen(
                 title = { Text("Rechercher") },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = null)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 }
             )
@@ -95,7 +94,10 @@ fun SearchScreen(
                         .fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    EmptyState(title = "Aucune recette", description = "Essayez une autre recherche")
+                    EmptyState(
+                        title = "Aucune recette",
+                        message = "Essayez une autre recherche"
+                    )
                 }
             } else {
                 SearchResultsList(

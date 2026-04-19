@@ -63,6 +63,10 @@ class RecipeRepositoryImpl(
         return recipeDao.searchRecipes(query).map { it.toDomain() }
     }
 
+    override fun deleteRecipe(recipeId: Int) {
+        recipeDao.deleteRecipe(recipeId)
+    }
+
     private fun seedDatabaseIfNeeded() {
         if (recipeDao.getRecipeCount() == 0) {
             recipeDao.insertRecipes(RecipeDataMocks.recipes.map { it.toEntity() })

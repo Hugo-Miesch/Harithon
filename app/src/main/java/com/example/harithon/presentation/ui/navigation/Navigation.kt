@@ -1,12 +1,20 @@
 package com.example.harithon.presentation.ui.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.compose.ui.Modifier
+import com.example.harithon.presentation.ui.components.AppBottomNavigationBar
 import com.example.harithon.presentation.ui.screen.account.AccountScreen
 import com.example.harithon.presentation.ui.screen.account.MyRecipesScreen
 import com.example.harithon.presentation.ui.screen.auth.LoginScreen
@@ -14,6 +22,7 @@ import com.example.harithon.presentation.ui.screen.auth.RegisterScreen
 import com.example.harithon.presentation.ui.screen.dashboard.DashboardScreen
 import com.example.harithon.presentation.ui.screen.detail.RecipeDetailScreen
 import com.example.harithon.presentation.ui.screen.editor.RecipeEditorScreen
+import com.example.harithon.presentation.ui.screen.explore.ExploreScreen
 import com.example.harithon.presentation.ui.screen.search.SearchScreen
 import com.example.harithon.presentation.viewmodel.CookingViewModel
 
@@ -22,10 +31,38 @@ fun AppNavigation(
     navController: NavHostController = rememberNavController(),
     viewModel: CookingViewModel
 ) {
-    NavHost(
-        navController = navController,
-        startDestination = Screen.Login.route
-    ) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+    
+    val bottomBarDestinations = listOf(
+        Screen.Dashboard.route,
+        Screen.Explore.route,
+        Screen.MyRecipes.route
+    )
+    
+    val showBottomBar = currentDestination?.route in bottomBarDestinations
+
+    Scaffold(
+        bottomBar = {
+            if (showBottomBar) {
+                AppBottomNavigationBar(
+                    currentRoute = currentDestination?.route,
+                    onNavigate = { route ->
+                        navController.navigate(route) {
+                            popUpTo(Screen.Dashboard.route) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                )
+            }
+        }
+    ) { paddingValues ->
+        Box(modifier = Modifier.padding(paddingValues)) {
+            NavHost(
+                navController = navController,
+                startDestination = Screen.Login.route
+            ) {
         composable(Screen.Login.route) {
             LoginScreen(
                 onLogin = { email, password ->
@@ -62,7 +99,8 @@ fun AppNavigation(
                 },
                 onCreateRecipeClick = { navController.navigate("${Screen.RecipeEditor.route}/0") },
                 onAccountClick = { navController.navigate(Screen.Account.route) },
-                onSearchClick = { navController.navigate(Screen.Search.route) }
+                onSearchClick = { navController.navigate(Screen.Search.route) },
+                onMyRecipesClick = { navController.navigate(Screen.MyRecipes.route) }
             )
         }
 
@@ -74,6 +112,16 @@ fun AppNavigation(
                     navController.navigate("${Screen.RecipeDetail.route}/$recipeId")
                 },
                 onSearch = { query -> viewModel.searchRecipes(query) }
+            )
+        }
+
+        composable(Screen.Explore.route) {
+            ExploreScreen(
+                recipes = viewModel.uiState.recipes,
+                onRecipeClick = { recipeId ->
+                    viewModel.selectRecipe(recipeId)
+                    navController.navigate("${Screen.RecipeDetail.route}/$recipeId")
+                }
             )
         }
 
@@ -98,6 +146,12 @@ fun AppNavigation(
                 onRecipeClick = { recipeId ->
                     viewModel.selectRecipe(recipeId)
                     navController.navigate("${Screen.RecipeDetail.route}/$recipeId")
+                },
+                onEditClick = { recipeId ->
+                    navController.navigate("${Screen.RecipeEditor.route}/$recipeId")
+                },
+                onDeleteClick = { recipeId ->
+                    viewModel.deleteRecipe(recipeId)
                 }
             )
         }
@@ -140,6 +194,8 @@ fun AppNavigation(
                     }
                 }
             )
+        }
+            }
         }
     }
 }

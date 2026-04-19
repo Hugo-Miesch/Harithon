@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import com.example.harithon.domain.model.Recipe
 import com.example.harithon.domain.model.User
 import com.example.harithon.domain.usecase.AddRecipeCommentUseCase
+import com.example.harithon.domain.usecase.DeleteRecipeUseCase
 import com.example.harithon.domain.usecase.GetPopularRecipesUseCase
 import com.example.harithon.domain.usecase.GetRecipesUseCase
 import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
@@ -22,7 +23,8 @@ class CookingViewModel(
     private val saveRecipeUseCase: SaveRecipeUseCase,
     private val addRecipeCommentUseCase: AddRecipeCommentUseCase,
     private val markRecipeViewedUseCase: MarkRecipeViewedUseCase,
-    private val searchRecipesUseCase: SearchRecipesUseCase
+    private val searchRecipesUseCase: SearchRecipesUseCase,
+    private val deleteRecipeUseCase: DeleteRecipeUseCase
 ) : ViewModel() {
     var uiState by mutableStateOf(RecipeStateUi())
         private set
@@ -98,6 +100,11 @@ class CookingViewModel(
 
     fun searchRecipes(query: String): List<Recipe> {
         return searchRecipesUseCase(query)
+    }
+
+    fun deleteRecipe(recipeId: Int) {
+        deleteRecipeUseCase(recipeId)
+        refresh()
     }
 
     private fun refresh(selectedRecipeId: Int? = uiState.selectedRecipe?.id) {

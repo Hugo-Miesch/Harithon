@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.harithon.presentation.ui.screen.account.AccountScreen
+import com.example.harithon.presentation.ui.screen.account.MyRecipesScreen
 import com.example.harithon.presentation.ui.screen.auth.LoginScreen
 import com.example.harithon.presentation.ui.screen.auth.RegisterScreen
 import com.example.harithon.presentation.ui.screen.dashboard.DashboardScreen
@@ -67,6 +68,19 @@ fun AppNavigation(
             AccountScreen(
                 user = viewModel.currentUser,
                 history = viewModel.uiState.viewedHistory,
+                onBackClick = { navController.popBackStack() },
+                onMyRecipesClick = { navController.navigate(Screen.MyRecipes.route) },
+                onRecipeClick = { recipeId ->
+                    viewModel.selectRecipe(recipeId)
+                    navController.navigate("${Screen.RecipeDetail.route}/$recipeId")
+                }
+            )
+        }
+
+        composable(Screen.MyRecipes.route) {
+            val currentUser = viewModel.currentUser
+            MyRecipesScreen(
+                recipes = viewModel.uiState.recipes.filter { it.author == currentUser.name },
                 onBackClick = { navController.popBackStack() },
                 onRecipeClick = { recipeId ->
                     viewModel.selectRecipe(recipeId)

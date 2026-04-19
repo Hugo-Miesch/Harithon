@@ -8,10 +8,15 @@ private val ColorScheme = lightColorScheme(
     primary = Forest,
     secondary = Tomato,
     tertiary = Lemon,
+    primaryContainer = Mist,
+    secondaryContainer = Blush,
     background = Paper,
     surface = Paper,
+    surfaceContainer = Paper,
     onPrimary = Paper,
     onSecondary = Paper,
+    onPrimaryContainer = Ink,
+    onSecondaryContainer = Ink,
     onBackground = Ink,
     onSurface = Ink
 )

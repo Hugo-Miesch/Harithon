@@ -8,7 +8,7 @@ object RecipeDataMocks {
         Recipe(
             id = 1,
             title = "Risotto citron basilic",
-            author = "Maya",
+            author = "Luca",
             category = "Italien",
             durationMinutes = 35,
             difficulty = "Moyen",
@@ -29,7 +29,7 @@ object RecipeDataMocks {
         Recipe(
             id = 2,
             title = "Tacos poulet maison",
-            author = "Nora",
+            author = "Luca",
             category = "Street food",
             durationMinutes = 25,
             difficulty = "Facile",

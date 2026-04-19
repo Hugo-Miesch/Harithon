@@ -1,36 +1,42 @@
 package com.example.harithon.data.repository
 
 import com.example.harithon.data.datasource.mocks.RecipeDataMocks
+import com.example.harithon.data.local.RecipeDao
+import com.example.harithon.data.local.ViewedRecipeEntity
+import com.example.harithon.data.mapper.toDomain
+import com.example.harithon.data.mapper.toEntity
 import com.example.harithon.domain.model.Recipe
 import com.example.harithon.domain.model.RecipeComment
 import com.example.harithon.domain.repository.RecipeRepository
 
-class RecipeRepositoryImpl : RecipeRepository {
-    private val recipes = RecipeDataMocks.recipes.toMutableList()
+class RecipeRepositoryImpl(
+    private val recipeDao: RecipeDao
+) : RecipeRepository {
+    init {
+        seedDatabaseIfNeeded()
+    }
 
-    override fun getRecipes(): List<Recipe> = recipes
+    override fun getRecipes(): List<Recipe> {
+        return recipeDao.getRecipes().map { it.toDomain() }
+    }
+
+    override fun getViewedHistory(): List<Recipe> {
+        return recipeDao.getViewedHistory().map { it.toDomain() }
+    }
 
     override fun saveRecipe(recipe: Recipe): Recipe {
-        val existingIndex = recipes.indexOfFirst { it.id == recipe.id }
-        val savedRecipe = if (recipe.id == 0) {
-            recipe.copy(id = (recipes.maxOfOrNull { it.id } ?: 0) + 1)
+        return if (recipe.id == 0) {
+            val newId = recipeDao.insertRecipe(recipe.toEntity()).toInt()
+            recipe.copy(id = newId)
         } else {
+            recipeDao.updateRecipe(recipe.toEntity())
             recipe
         }
-
-        if (existingIndex >= 0) {
-            recipes[existingIndex] = savedRecipe
-        } else {
-            recipes.add(0, savedRecipe)
-        }
-        return savedRecipe
     }
 
     override fun addComment(recipeId: Int, author: String, message: String, rating: Int): Recipe? {
-        val index = recipes.indexOfFirst { it.id == recipeId }
-        if (index == -1) return null
+        val recipe = getRecipes().firstOrNull { it.id == recipeId } ?: return null
 
-        val recipe = recipes[index]
         val newComment = RecipeComment(author, message, rating)
         val newReviewsCount = recipe.reviewsCount + 1
         val newRating = ((recipe.rating * recipe.reviewsCount) + rating) / newReviewsCount
@@ -39,7 +45,23 @@ class RecipeRepositoryImpl : RecipeRepository {
             reviewsCount = newReviewsCount,
             comments = recipe.comments + newComment
         )
-        recipes[index] = updated
+        recipeDao.updateRecipe(updated.toEntity())
         return updated
+    }
+
+    override fun markRecipeViewed(recipeId: Int) {
+        recipeDao.incrementViews(recipeId)
+        recipeDao.upsertViewedRecipe(
+            ViewedRecipeEntity(
+                recipeId = recipeId,
+                viewedAt = System.currentTimeMillis()
+            )
+        )
+    }
+
+    private fun seedDatabaseIfNeeded() {
+        if (recipeDao.getRecipeCount() == 0) {
+            recipeDao.insertRecipes(RecipeDataMocks.recipes.map { it.toEntity() })
+        }
     }
 }

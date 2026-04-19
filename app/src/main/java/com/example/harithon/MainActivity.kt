@@ -7,10 +7,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import com.example.harithon.data.local.AppDatabase
 import com.example.harithon.data.repository.RecipeRepositoryImpl
 import com.example.harithon.domain.usecase.AddRecipeCommentUseCase
 import com.example.harithon.domain.usecase.GetPopularRecipesUseCase
 import com.example.harithon.domain.usecase.GetRecipesUseCase
+import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
+import com.example.harithon.domain.usecase.MarkRecipeViewedUseCase
 import com.example.harithon.domain.usecase.SaveRecipeUseCase
 import com.example.harithon.presentation.ui.navigation.AppNavigation
 import com.example.harithon.presentation.ui.theme.HarithonTheme
@@ -36,12 +39,16 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun injectDependencies() {
-        val repository = RecipeRepositoryImpl()
+        val repository = RecipeRepositoryImpl(
+            recipeDao = AppDatabase.getInstance(this).recipeDao()
+        )
         viewModel = CookingViewModel(
             getRecipesUseCase = GetRecipesUseCase(repository),
             getPopularRecipesUseCase = GetPopularRecipesUseCase(repository),
+            getViewedHistoryUseCase = GetViewedHistoryUseCase(repository),
             saveRecipeUseCase = SaveRecipeUseCase(repository),
-            addRecipeCommentUseCase = AddRecipeCommentUseCase(repository)
+            addRecipeCommentUseCase = AddRecipeCommentUseCase(repository),
+            markRecipeViewedUseCase = MarkRecipeViewedUseCase(repository)
         )
     }
 }

@@ -9,14 +9,18 @@ import com.example.harithon.domain.model.User
 import com.example.harithon.domain.usecase.AddRecipeCommentUseCase
 import com.example.harithon.domain.usecase.GetPopularRecipesUseCase
 import com.example.harithon.domain.usecase.GetRecipesUseCase
+import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
+import com.example.harithon.domain.usecase.MarkRecipeViewedUseCase
 import com.example.harithon.domain.usecase.SaveRecipeUseCase
 import com.example.harithon.domain.usecase.state.RecipeStateUi
 
 class CookingViewModel(
     private val getRecipesUseCase: GetRecipesUseCase,
     private val getPopularRecipesUseCase: GetPopularRecipesUseCase,
+    private val getViewedHistoryUseCase: GetViewedHistoryUseCase,
     private val saveRecipeUseCase: SaveRecipeUseCase,
-    private val addRecipeCommentUseCase: AddRecipeCommentUseCase
+    private val addRecipeCommentUseCase: AddRecipeCommentUseCase,
+    private val markRecipeViewedUseCase: MarkRecipeViewedUseCase
 ) : ViewModel() {
     var uiState by mutableStateOf(RecipeStateUi())
         private set
@@ -48,11 +52,8 @@ class CookingViewModel(
     }
 
     fun selectRecipe(recipeId: Int) {
-        val recipe = uiState.recipes.firstOrNull { it.id == recipeId } ?: return
-        uiState = uiState.copy(
-            selectedRecipe = recipe,
-            viewedHistory = listOf(recipe) + uiState.viewedHistory.filterNot { it.id == recipeId }
-        )
+        markRecipeViewedUseCase(recipeId)
+        refresh(selectedRecipeId = recipeId)
     }
 
     fun saveRecipe(
@@ -98,6 +99,7 @@ class CookingViewModel(
         uiState = uiState.copy(
             recipes = recipes,
             popularRecipes = getPopularRecipesUseCase(),
+            viewedHistory = getViewedHistoryUseCase(),
             selectedRecipe = selectedRecipeId?.let { id -> recipes.firstOrNull { it.id == id } }
         )
     }

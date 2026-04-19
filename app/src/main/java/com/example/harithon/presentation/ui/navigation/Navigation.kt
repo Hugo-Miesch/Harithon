@@ -94,7 +94,6 @@ fun AppNavigation(
             arguments = listOf(navArgument("recipeId") { type = NavType.IntType })
         ) { entry ->
             val recipeId = entry.arguments?.getInt("recipeId") ?: return@composable
-            viewModel.selectRecipe(recipeId)
             RecipeDetailScreen(
                 recipe = viewModel.uiState.selectedRecipe,
                 onBackClick = { navController.popBackStack() },

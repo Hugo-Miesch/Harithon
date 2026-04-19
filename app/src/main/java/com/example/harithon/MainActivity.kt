@@ -10,11 +10,14 @@ import androidx.compose.ui.Modifier
 import com.example.harithon.data.local.AppDatabase
 import com.example.harithon.data.repository.RecipeRepositoryImpl
 import com.example.harithon.domain.usecase.AddRecipeCommentUseCase
+import com.example.harithon.domain.usecase.DeleteRecipeRatingUseCase
 import com.example.harithon.domain.usecase.DeleteRecipeUseCase
 import com.example.harithon.domain.usecase.GetPopularRecipesUseCase
+import com.example.harithon.domain.usecase.GetRecipeRatingsUseCase
 import com.example.harithon.domain.usecase.GetRecipesUseCase
 import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
 import com.example.harithon.domain.usecase.MarkRecipeViewedUseCase
+import com.example.harithon.domain.usecase.SaveRecipeRatingUseCase
 import com.example.harithon.domain.usecase.SaveRecipeUseCase
 import com.example.harithon.domain.usecase.SearchRecipesUseCase
 import com.example.harithon.presentation.ui.navigation.AppNavigation
@@ -41,8 +44,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun injectDependencies() {
+        val database = AppDatabase.getInstance(this)
         val repository = RecipeRepositoryImpl(
-            recipeDao = AppDatabase.getInstance(this).recipeDao()
+            recipeDao = database.recipeDao(),
+            userRatingDao = database.userRatingDao()
         )
         viewModel = CookingViewModel(
             getRecipesUseCase = GetRecipesUseCase(repository),
@@ -52,7 +57,10 @@ class MainActivity : ComponentActivity() {
             addRecipeCommentUseCase = AddRecipeCommentUseCase(repository),
             markRecipeViewedUseCase = MarkRecipeViewedUseCase(repository),
             searchRecipesUseCase = SearchRecipesUseCase(repository),
-            deleteRecipeUseCase = DeleteRecipeUseCase(repository)
+            deleteRecipeUseCase = DeleteRecipeUseCase(repository),
+            getRecipeRatingsUseCase = GetRecipeRatingsUseCase(repository),
+            saveRecipeRatingUseCase = SaveRecipeRatingUseCase(repository),
+            deleteRecipeRatingUseCase = DeleteRecipeRatingUseCase(repository)
         )
     }
 }

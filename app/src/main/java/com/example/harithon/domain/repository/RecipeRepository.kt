@@ -1,6 +1,7 @@
 package com.example.harithon.domain.repository
 
 import com.example.harithon.domain.model.Recipe
+import com.example.harithon.domain.model.UserRating
 
 interface RecipeRepository {
     fun getRecipes(): List<Recipe>
@@ -10,4 +11,8 @@ interface RecipeRepository {
     fun markRecipeViewed(recipeId: Int)
     fun searchRecipes(query: String): List<Recipe>
     fun deleteRecipe(recipeId: Int)
+    fun getRatingsForRecipe(recipeId: Int): List<UserRating>
+    fun getUserRatingForRecipe(recipeId: Int, userName: String): UserRating?
+    fun saveUserRating(rating: UserRating): UserRating
+    fun deleteUserRating(recipeId: Int, userName: String)
 }

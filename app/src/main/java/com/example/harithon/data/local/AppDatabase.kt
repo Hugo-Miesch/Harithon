@@ -9,7 +9,8 @@ import androidx.room.TypeConverters
 @Database(
     entities = [
         RecipeEntity::class,
-        ViewedRecipeEntity::class
+        ViewedRecipeEntity::class,
+        UserRatingEntity::class
     ],
     version = 1,
     exportSchema = false
@@ -17,6 +18,7 @@ import androidx.room.TypeConverters
 @TypeConverters(RecipeTypeConverters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun recipeDao(): RecipeDao
+    abstract fun userRatingDao(): UserRatingDao
 
     companion object {
         @Volatile

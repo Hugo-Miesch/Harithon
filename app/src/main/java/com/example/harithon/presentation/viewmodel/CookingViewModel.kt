@@ -6,12 +6,16 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.harithon.domain.model.Recipe
 import com.example.harithon.domain.model.User
+import com.example.harithon.domain.model.UserRating
 import com.example.harithon.domain.usecase.AddRecipeCommentUseCase
+import com.example.harithon.domain.usecase.DeleteRecipeRatingUseCase
 import com.example.harithon.domain.usecase.DeleteRecipeUseCase
 import com.example.harithon.domain.usecase.GetPopularRecipesUseCase
+import com.example.harithon.domain.usecase.GetRecipeRatingsUseCase
 import com.example.harithon.domain.usecase.GetRecipesUseCase
 import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
 import com.example.harithon.domain.usecase.MarkRecipeViewedUseCase
+import com.example.harithon.domain.usecase.SaveRecipeRatingUseCase
 import com.example.harithon.domain.usecase.SaveRecipeUseCase
 import com.example.harithon.domain.usecase.SearchRecipesUseCase
 import com.example.harithon.domain.usecase.state.RecipeStateUi
@@ -24,7 +28,10 @@ class CookingViewModel(
     private val addRecipeCommentUseCase: AddRecipeCommentUseCase,
     private val markRecipeViewedUseCase: MarkRecipeViewedUseCase,
     private val searchRecipesUseCase: SearchRecipesUseCase,
-    private val deleteRecipeUseCase: DeleteRecipeUseCase
+    private val deleteRecipeUseCase: DeleteRecipeUseCase,
+    private val getRecipeRatingsUseCase: GetRecipeRatingsUseCase,
+    private val saveRecipeRatingUseCase: SaveRecipeRatingUseCase,
+    private val deleteRecipeRatingUseCase: DeleteRecipeRatingUseCase
 ) : ViewModel() {
     var uiState by mutableStateOf(RecipeStateUi())
         private set
@@ -105,6 +112,18 @@ class CookingViewModel(
     fun deleteRecipe(recipeId: Int) {
         deleteRecipeUseCase(recipeId)
         refresh()
+    }
+
+    fun getRecipeRatings(recipeId: Int): List<UserRating> {
+        return getRecipeRatingsUseCase(recipeId)
+    }
+
+    fun saveRecipeRating(recipeId: Int, rating: Int, comment: String): UserRating {
+        return saveRecipeRatingUseCase(recipeId, currentUser.name, rating, comment)
+    }
+
+    fun deleteRecipeRating(recipeId: Int) {
+        deleteRecipeRatingUseCase(recipeId, currentUser.name)
     }
 
     private fun refresh(selectedRecipeId: Int? = uiState.selectedRecipe?.id) {

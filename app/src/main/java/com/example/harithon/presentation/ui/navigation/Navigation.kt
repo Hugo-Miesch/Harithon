@@ -14,6 +14,7 @@ import com.example.harithon.presentation.ui.screen.auth.RegisterScreen
 import com.example.harithon.presentation.ui.screen.dashboard.DashboardScreen
 import com.example.harithon.presentation.ui.screen.detail.RecipeDetailScreen
 import com.example.harithon.presentation.ui.screen.editor.RecipeEditorScreen
+import com.example.harithon.presentation.ui.screen.search.SearchScreen
 import com.example.harithon.presentation.viewmodel.CookingViewModel
 
 @Composable
@@ -60,7 +61,19 @@ fun AppNavigation(
                     navController.navigate("${Screen.RecipeDetail.route}/$recipeId")
                 },
                 onCreateRecipeClick = { navController.navigate("${Screen.RecipeEditor.route}/0") },
-                onAccountClick = { navController.navigate(Screen.Account.route) }
+                onAccountClick = { navController.navigate(Screen.Account.route) },
+                onSearchClick = { navController.navigate(Screen.Search.route) }
+            )
+        }
+
+        composable(Screen.Search.route) {
+            SearchScreen(
+                onBackClick = { navController.popBackStack() },
+                onRecipeClick = { recipeId ->
+                    viewModel.selectRecipe(recipeId)
+                    navController.navigate("${Screen.RecipeDetail.route}/$recipeId")
+                },
+                onSearch = { query -> viewModel.searchRecipes(query) }
             )
         }
 

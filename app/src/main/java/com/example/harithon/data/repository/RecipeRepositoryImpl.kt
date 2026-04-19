@@ -59,6 +59,10 @@ class RecipeRepositoryImpl(
         )
     }
 
+    override fun searchRecipes(query: String): List<Recipe> {
+        return recipeDao.searchRecipes(query).map { it.toDomain() }
+    }
+
     private fun seedDatabaseIfNeeded() {
         if (recipeDao.getRecipeCount() == 0) {
             recipeDao.insertRecipes(RecipeDataMocks.recipes.map { it.toEntity() })

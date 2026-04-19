@@ -8,4 +8,5 @@ sealed class Screen(val route: String) {
     object MyRecipes : Screen("my_recipes")
     object RecipeDetail : Screen("recipe_detail")
     object RecipeEditor : Screen("recipe_editor")
+    object Search : Screen("search")
 }

@@ -12,6 +12,7 @@ import com.example.harithon.domain.usecase.GetRecipesUseCase
 import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
 import com.example.harithon.domain.usecase.MarkRecipeViewedUseCase
 import com.example.harithon.domain.usecase.SaveRecipeUseCase
+import com.example.harithon.domain.usecase.SearchRecipesUseCase
 import com.example.harithon.domain.usecase.state.RecipeStateUi
 
 class CookingViewModel(
@@ -20,7 +21,8 @@ class CookingViewModel(
     private val getViewedHistoryUseCase: GetViewedHistoryUseCase,
     private val saveRecipeUseCase: SaveRecipeUseCase,
     private val addRecipeCommentUseCase: AddRecipeCommentUseCase,
-    private val markRecipeViewedUseCase: MarkRecipeViewedUseCase
+    private val markRecipeViewedUseCase: MarkRecipeViewedUseCase,
+    private val searchRecipesUseCase: SearchRecipesUseCase
 ) : ViewModel() {
     var uiState by mutableStateOf(RecipeStateUi())
         private set
@@ -92,6 +94,10 @@ class CookingViewModel(
         if (message.isBlank()) return
         addRecipeCommentUseCase(recipeId, currentUser.name, message.trim(), rating)
         refresh(selectedRecipeId = recipeId)
+    }
+
+    fun searchRecipes(query: String): List<Recipe> {
+        return searchRecipesUseCase(query)
     }
 
     private fun refresh(selectedRecipeId: Int? = uiState.selectedRecipe?.id) {

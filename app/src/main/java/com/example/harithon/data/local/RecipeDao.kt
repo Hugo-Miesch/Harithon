@@ -37,4 +37,7 @@ interface RecipeDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun upsertViewedRecipe(viewedRecipe: ViewedRecipeEntity)
+
+    @Query("SELECT * FROM recipes WHERE title LIKE '%' || :query || '%' OR category LIKE '%' || :query || '%' OR author LIKE '%' || :query || '%'")
+    fun searchRecipes(query: String): List<RecipeEntity>
 }

@@ -15,6 +15,7 @@ import com.example.harithon.domain.usecase.GetRecipesUseCase
 import com.example.harithon.domain.usecase.GetViewedHistoryUseCase
 import com.example.harithon.domain.usecase.MarkRecipeViewedUseCase
 import com.example.harithon.domain.usecase.SaveRecipeUseCase
+import com.example.harithon.domain.usecase.SearchRecipesUseCase
 import com.example.harithon.presentation.ui.navigation.AppNavigation
 import com.example.harithon.presentation.ui.theme.HarithonTheme
 import com.example.harithon.presentation.viewmodel.CookingViewModel
@@ -48,7 +49,8 @@ class MainActivity : ComponentActivity() {
             getViewedHistoryUseCase = GetViewedHistoryUseCase(repository),
             saveRecipeUseCase = SaveRecipeUseCase(repository),
             addRecipeCommentUseCase = AddRecipeCommentUseCase(repository),
-            markRecipeViewedUseCase = MarkRecipeViewedUseCase(repository)
+            markRecipeViewedUseCase = MarkRecipeViewedUseCase(repository),
+            searchRecipesUseCase = SearchRecipesUseCase(repository)
         )
     }
 }

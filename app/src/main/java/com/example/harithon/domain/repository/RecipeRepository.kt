@@ -8,4 +8,5 @@ interface RecipeRepository {
     fun saveRecipe(recipe: Recipe): Recipe
     fun addComment(recipeId: Int, author: String, message: String, rating: Int): Recipe?
     fun markRecipeViewed(recipeId: Int)
+    fun searchRecipes(query: String): List<Recipe>
 }

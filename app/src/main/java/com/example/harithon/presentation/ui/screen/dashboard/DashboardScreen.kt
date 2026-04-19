@@ -15,10 +15,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -40,7 +43,8 @@ fun DashboardScreen(
     user: User,
     onRecipeClick: (Int) -> Unit,
     onCreateRecipeClick: () -> Unit,
-    onAccountClick: () -> Unit
+    onAccountClick: () -> Unit,
+    onSearchClick: () -> Unit = {}
 ) {
     Scaffold(
         floatingActionButton = {
@@ -61,7 +65,8 @@ fun DashboardScreen(
             user = user,
             contentPadding = contentPadding,
             onRecipeClick = onRecipeClick,
-            onAccountClick = onAccountClick
+            onAccountClick = onAccountClick,
+            onSearchClick = onSearchClick
         )
     }
 }
@@ -72,7 +77,8 @@ private fun DashboardContent(
     user: User,
     contentPadding: PaddingValues,
     onRecipeClick: (Int) -> Unit,
-    onAccountClick: () -> Unit
+    onAccountClick: () -> Unit,
+    onSearchClick: () -> Unit = {}
 ) {
     LazyColumn(
         modifier = Modifier
@@ -82,14 +88,23 @@ private fun DashboardContent(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            Column {
-                ProfileShortcut(user = user, onClick = onAccountClick)
-                Spacer(modifier = Modifier.height(18.dp))
-                Text("Bonjour ${user.name}", style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    "Qu'est-ce qu'on cuisine aujourd'hui ?",
-                    style = MaterialTheme.typography.bodyLarge
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    ProfileShortcut(user = user, onClick = onAccountClick)
+                    Spacer(modifier = Modifier.height(18.dp))
+                    Text("Bonjour ${user.name}", style = MaterialTheme.typography.headlineMedium)
+                    Text(
+                        "Qu'est-ce qu'on cuisine aujourd'hui ?",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+                IconButton(onClick = onSearchClick) {
+                    Icon(Icons.Default.Search, contentDescription = null)
+                }
             }
         }
 
